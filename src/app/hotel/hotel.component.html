@@ -1,0 +1,138 @@
+
+<style type="text/css">
+  .input-group-addon {
+    box-shadow: 9px 8px 7px #001a33;
+  }
+
+  .hm {
+    background-image: url('assets/files/add.png');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    padding-top: 75px;
+    padding-bottom: 20px;
+  }
+</style>
+
+<div class="hm">
+  <main>
+    <div class="row pt-3">
+
+      <div class="col-md-4 mb-4"></div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card input-group-addon">
+          <div class="card-body">
+
+            <h3 *ngIf="!form.data.id" class="text-center default-text text-dark">ADD HOTEL</h3>
+            <h3 *ngIf="form.data.id > 0" class="text-center default-text text-dark">UPDATE HOTEL</h3>
+
+            <div>
+              <H4 align="center">
+                <div *ngIf="!form.error && form.message" class="alert alert-success alert-dismissible">
+                  <button type="button" class="close" data-dismiss="alert">&times;</button>
+                  {{ form.message }}
+                </div>
+              </H4>
+              <H4 align="center">
+                <div *ngIf="form.error && form.message" class="alert alert-danger alert-dismissible">
+                  <button type="button" class="close" data-dismiss="alert">&times;</button>
+                  {{ form.message }}
+                </div>
+              </H4>
+            </div>
+
+            <div class="md-form">
+
+              <!-- Hotel Name -->
+              <span class="pl-sm-5"><b>Hotel Name</b> <span style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-university grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="text" class="form-control" name="hotelName" [(ngModel)]="form.data.hotelName" placeholder="Enter Hotel Name">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.hotelName }}</font><br>
+
+              <!-- City -->
+              <span class="pl-sm-5"><b>City</b> <span style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-map-marker grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="text" class="form-control" name="city" [(ngModel)]="form.data.city" placeholder="Enter City">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.city }}</font><br>
+
+              <!-- Room Type -->
+              <span class="pl-sm-5"><b>Room Type</b> <span style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-map grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="text" class="form-control" name="roomType" [(ngModel)]="form.data.roomType" placeholder="Enter Room Type">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.roomType }}</font><br>
+
+              <!-- Price Per Night -->
+              <span class="pl-sm-5"><b>Price Per Night</b> <span style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-building grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="number" class="form-control" name="pricePerNight" [(ngModel)]="form.data.pricePerNight" placeholder="Enter Price Per Night">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.pricePerNight }}</font><br>
+
+              <!-- Contact Number -->
+              <span class="pl-sm-5"><b>Contact Number</b> <span style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-phone-square grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="text" class="form-control" name="contactNumber" [(ngModel)]="form.data.contactNumber" maxlength="10" placeholder="Enter Contact Number">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.contactNumber }}</font><br>
+
+              <!-- Status -->
+              <span class="pl-sm-5"><b>Status</b> <span style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-phone-square grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="text" class="form-control" name="status" [(ngModel)]="form.data.status" placeholder="Enter Status">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.status }}</font><br>
+
+              <!-- Buttons -->
+              <div *ngIf="!form.data.id" class="text-center">
+                <input type="submit" (click)="submit()" class="btn btn-success btn-md" style="font-size: 17px" value="Save">&nbsp;
+                <input type="submit" (click)="reset()" class="btn btn-warning btn-md" style="font-size: 17px" value="Reset">
+              </div>
+              <div *ngIf="form.data.id > 0" class="text-center">
+                <input type="submit" (click)="submit()" class="btn btn-success btn-md" style="font-size: 17px" value="Update">&nbsp;
+                <input type="submit" (click)="forward('hotellist')" class="btn btn-warning btn-md" style="font-size: 17px" value="List">
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4"></div>
+
+    </div>
+  </main>
+</div>

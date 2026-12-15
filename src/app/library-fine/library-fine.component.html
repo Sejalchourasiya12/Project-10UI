@@ -1,0 +1,129 @@
+<style type="text/css">
+  .input-group-addon {
+    box-shadow: 9px 8px 7px #001a33;
+  }
+
+  .hm {
+    background-image: url('assets/files/add.png');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    padding-top: 75px;
+    padding-bottom: 25px;
+  }
+</style>
+
+<div class="hm">
+  <main>
+    <div class="row pt-3">
+
+      <div class="col-md-4 mb-4"></div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card input-group-addon">
+          <div class="card-body">
+
+            <h3 *ngIf="!form.data.id" class="text-center default-text text-dark">{{ 'LibraryFineForm.AddLibraryFine' | translate }}</h3>
+            <h3 *ngIf="form.data.id > 0" class="text-center default-text text-dark">{{ 'LibraryFineForm.UpdateLibraryFine' | translate }}</h3>
+
+            <div>
+              <H4 align="center">
+                <div *ngIf="!form.error && form.message" class="alert alert-success alert-dismissible">
+                  <button type="button" class="close" data-dismiss="alert">&times;</button>
+                  {{ form.message }}
+                </div>
+              </H4>
+              <H4 align="center">
+                <div *ngIf="form.error && form.message" class="alert alert-danger alert-dismissible">
+                  <button type="button" class="close" data-dismiss="alert">&times;</button>
+                  {{ form.message }}
+                </div>
+              </H4>
+            </div>
+
+            <div class="md-form">
+
+              <!-- Fine Code -->
+              <span class="pl-sm-5"><b>{{ 'LibraryFineForm.FineCode' | translate }}</b> <span
+                  style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-barcode grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="text" class="form-control" name="fineCode" [(ngModel)]="form.data.fineCode"
+                    placeholder="{{ 'LibraryFineForm.Placeholders.FineCode' | translate }}">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.fineCode }}</font><br>
+
+              <!-- Member Name -->
+              <span class="pl-sm-5"><b>{{ 'LibraryFineForm.MemberName' | translate }}</b> <span
+                  style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-user grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="text" class="form-control" name="memberName" [(ngModel)]="form.data.memberName"
+                    placeholder="{{ 'LibraryFineForm.Placeholders.MemberName' | translate }}">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.memberName }}</font><br>
+
+              <!-- Fine Amount -->
+              <span class="pl-sm-5"><b>{{ 'LibraryFineForm.FineAmount' | translate }}</b> <span
+                  style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-inr grey-text" style="font-size: 1rem;"></i></div>
+                  </div>
+                  <input type="text" class="form-control" name="fineAmount" [(ngModel)]="form.data.fineAmount"
+                    placeholder="{{ 'LibraryFineForm.Placeholders.FineAmount' | translate }}">
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.fineAmount }}</font><br>
+
+              <!-- Status -->
+              <span class="pl-sm-5"><b>{{ 'LibraryFineForm.Status' | translate }}</b> <span
+                  style="color: red;">*</span></span><br>
+              <div class="col-sm-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text"><i class="fa fa-toggle-on grey-text" style="font-size: 1rem;"></i>
+                    </div>
+                  </div>
+                  <select name="status" [(ngModel)]="form.data.status" class="form-control">
+                    <option value="undefined">{{ 'LibraryFineForm.SelectOptions.Select' | translate }}</option>
+                    <option value="Paid">{{ 'LibraryFineForm.SelectOptions.Paid' | translate }}</option>
+                    <option value="Unpaid">{{ 'LibraryFineForm.SelectOptions.Unpaid' | translate }}</option>
+                  </select>
+                </div>
+              </div>
+              <font color="red" class="pl-sm-5">{{ form.inputerror.status }}</font><br>
+
+              <!-- Buttons -->
+              <div *ngIf="!form.data.id" class="text-center">
+                <input type="submit" (click)="submit()" class="btn btn-success btn-md" style="font-size: 17px"
+                  value="{{ 'LibraryFineForm.Buttons.Save' | translate }}">&nbsp;
+                <input type="submit" (click)="reset()" class="btn btn-warning btn-md" style="font-size: 17px"
+                  value="{{ 'LibraryFineForm.Buttons.reset' | translate }}">
+              </div>
+              <div *ngIf="form.data.id > 0" class="text-center">
+                <input type="submit" (click)="submit()" class="btn btn-success btn-md" style="font-size: 17px"
+                  value="{{ 'LibraryFineForm.Buttons.Save' | translate }}">&nbsp;
+                <input type="submit" (click)="forward('/libraryfinelist')" class="btn btn-warning btn-md"
+                  style="font-size: 17px" value="{{ 'LibraryFineForm.Buttons.List' | translate }}">
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4"></div>
+
+    </div>
+  </main>
+</div>
