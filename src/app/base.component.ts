@@ -58,7 +58,7 @@ export class BaseCtl implements OnInit {
 
     onFileSelect(event: any) {
         this.fileToUpload = event.target.files.item(0);
-        console.log('file', this.fileToUpload);
+        console.log('abc', this.fileToUpload);
     }
 
     preload() {
