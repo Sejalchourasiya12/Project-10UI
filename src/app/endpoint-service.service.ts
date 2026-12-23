@@ -20,4 +20,5 @@ export class EndpointServiceService {
   public FEE = this.SERVER_URL + "/FeeStructure";
   public HOTEL = this.SERVER_URL + "/Hotel";
   public LIBRARYFINE = this.SERVER_URL + "/LibraryFine";
+  public DRONEDELIVERY = this.SERVER_URL + "/DroneDelivery";
 }

@@ -32,197 +32,59 @@ import { HotelComponent } from './hotel/hotel.component';
 import { HotelListComponent } from './hotel/hotellist.component';
 import { LibraryFineComponent } from './library-fine/library-fine.component';
 import { LibraryFineListComponent } from './library-fine/library-fine-list.component';
+import { DroneDeliveryComponent } from './droneDelivery/drone-delivery.component';
+import { DroneDeliveryListComponent } from './droneDelivery/drone-delivery-list.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    pathMatch: 'full',
-    redirectTo: 'dashboard'
-  },
-  {
-    path: 'dashboard',
-    component: DashboardComponent
-  },
-  {
-    path: 'login',
-    component: LoginComponent
-  },
-  {
-    path: 'signup',
-    component: SignupComponent
-  },
-  {
-    path: 'user',
-    component: UserComponent
-  },
-  {
-    path: 'user/:id',
-    component: UserComponent
-  },
-  {
-    path: 'userlist',
-    component: UserListComponent
-  },
-  {
-    path: 'role',
-    component: RoleComponent
-  },
-  {
-    path: 'role/:id',
-    component: RoleComponent
-  },
-  {
-    path: 'rolelist',
-    component: RoleListComponent
-  },
-  {
-    path: 'college',
-    component: CollegeComponent
-  },
-  {
-    path: 'college/:id',
-    component: CollegeComponent
-  },
-  {
-    path: 'collegelist',
-    component: CollegeListComponent
-  },
-  {
-    path: 'student',
-    component: StudentComponent
-  },
-  {
-    path: 'student/:id',
-    component: StudentComponent
-  },
-  {
-    path: 'studentlist',
-    component: StudentListComponent
-  },
-  {
-    path: 'marksheet',
-    component: MarksheetComponent
-  },
-  {
-    path: 'marksheet/:id',
-    component: MarksheetComponent
-  },
-  {
-    path: 'marksheetlist',
-    component: MarksheetListComponent
-  },
-  {
-    path: 'course',
-    component: CourseComponent
-  },
-  {
-    path: 'course/:id',
-    component: CourseComponent
-  },
-  {
-    path: 'courselist',
-    component: CourseListComponent
-  },
-  {
-    path: 'subject',
-    component: SubjectComponent
-  },
-  {
-    path: 'subject/:id',
-    component: SubjectComponent
-  },
-  {
-    path: 'subjectlist',
-    component: SubjectListComponent
-  },
-  {
-    path: 'timetable',
-    component: TimetableComponent
-  },
-  {
-    path: 'timetable/:id',
-    component: TimetableComponent
-  },
-  {
-    path: 'timetablelist',
-    component: TimetableListComponent
-  },
-  {
-    path: 'faculty',
-    component: FacultyComponent
-  },
-  {
-    path: 'faculty/:id',
-    component: FacultyComponent
-  },
-  {
-    path: 'facultylist',
-    component: FacultyListComponent
-  },
-  {
-    path: 'forgotpassword',
-    component: ForgotpasswordComponent
-  },
-  {
-    path: 'myprofile',
-    component: MyprofileComponent
-  },
-  {
-    path: 'myprofile/:id',
-    component: MyprofileComponent
-  },
-  {
-    path: 'changepassword',
-    component: ChangepasswordComponent
-  },
-  {
-    path: 'signup',
-    component: SignupComponent
-  },
-  {
-    path: 'getmarksheet',
-    component: GetMarksheetComponent
-  },
-  {
-    path: 'meritlist',
-    component: MeritListComponent
-  },
-  {
-    path: 'fee',
-    component: FeeComponent
-  },
-  {
-    path: 'fee/:id',
-    component: FeeComponent
-  },
-  {
-    path: 'feelist',
-    component: FeeListComponent
-  },
-    {
-    path: 'hotel',
-    component: HotelComponent
-  },
-  {
-    path: 'hotel/:id',
-    component: HotelComponent
-  },
-  {
-    path: 'hotellist',
-    component: HotelListComponent
-  },
-  {
-    path: 'libraryfine',
-    component: LibraryFineComponent
-  },
-  {
-    path: 'libraryfine/:id',
-    component: LibraryFineComponent
-  },
-  {
-    path: 'libraryfinelist',
-    component: LibraryFineListComponent
-  }
+  { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'signup', component: SignupComponent },
+  { path: 'user', component: UserComponent },
+  { path: 'user/:id', component: UserComponent },
+  { path: 'userlist', component: UserListComponent },
+  { path: 'role', component: RoleComponent },
+  { path: 'role/:id', component: RoleComponent },
+  { path: 'rolelist', component: RoleListComponent },
+  { path: 'college', component: CollegeComponent },
+  { path: 'college/:id', component: CollegeComponent },
+  { path: 'collegelist', component: CollegeListComponent },
+  { path: 'student', component: StudentComponent },
+  { path: 'student/:id', component: StudentComponent },
+  { path: 'studentlist', component: StudentListComponent },
+  { path: 'marksheet', component: MarksheetComponent },
+  { path: 'marksheet/:id', component: MarksheetComponent },
+  { path: 'marksheetlist', component: MarksheetListComponent },
+  { path: 'course', component: CourseComponent },
+  { path: 'course/:id', component: CourseComponent },
+  { path: 'courselist', component: CourseListComponent },
+  { path: 'subject', component: SubjectComponent },
+  { path: 'subject/:id', component: SubjectComponent },
+  { path: 'subjectlist', component: SubjectListComponent },
+  { path: 'timetable', component: TimetableComponent },
+  { path: 'timetable/:id', component: TimetableComponent },
+  { path: 'timetablelist', component: TimetableListComponent },
+  { path: 'faculty', component: FacultyComponent },
+  { path: 'faculty/:id', component: FacultyComponent },
+  { path: 'facultylist', component: FacultyListComponent },
+  { path: 'forgotpassword', component: ForgotpasswordComponent },
+  { path: 'myprofile', component: MyprofileComponent },
+  { path: 'myprofile/:id', component: MyprofileComponent },
+  { path: 'changepassword', component: ChangepasswordComponent },
+  { path: 'getmarksheet', component: GetMarksheetComponent },
+  { path: 'meritlist', component: MeritListComponent },
+  { path: 'fee', component: FeeComponent },
+  { path: 'fee/:id', component: FeeComponent },
+  { path: 'feelist', component: FeeListComponent },
+  { path: 'hotel', component: HotelComponent },
+  { path: 'hotel/:id', component: HotelComponent },
+  { path: 'hotellist', component: HotelListComponent },
+  { path: 'libraryfine', component: LibraryFineComponent },
+  { path: 'libraryfine/:id', component: LibraryFineComponent },
+  { path: 'libraryfinelist', component: LibraryFineListComponent },
+  { path: 'dronedelivery', component: DroneDeliveryComponent },
+  { path: 'dronedelivery/:id', component: DroneDeliveryComponent },
+  { path: 'dronedeliverylist', component: DroneDeliveryListComponent }
 ];
 
 @NgModule({

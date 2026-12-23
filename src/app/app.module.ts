@@ -46,6 +46,9 @@ import { HotelListComponent } from './hotel/hotellist.component';
 import { LibraryFineComponent } from './library-fine/library-fine.component';
 import { LibraryFineListComponent } from './library-fine/library-fine-list.component';
 
+import { DroneDeliveryComponent } from './droneDelivery/drone-delivery.component';
+import { DroneDeliveryListComponent } from './droneDelivery/drone-delivery-list.component';
+
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -87,7 +90,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     HotelComponent,
     HotelListComponent,
     LibraryFineComponent,
-    LibraryFineListComponent
+    LibraryFineListComponent,
+   
+    DroneDeliveryComponent,
+    DroneDeliveryListComponent
   ],
   imports: [
     BrowserModule,
